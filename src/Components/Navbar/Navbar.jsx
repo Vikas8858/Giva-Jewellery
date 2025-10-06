@@ -241,27 +241,27 @@ const Navbar = () => {
   const [searchfocus, setSearchfocus] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white border shadow-lg">
-      {/* Top Section */}
-      <div className="flex flex-wrap items-center justify-between w-full px-4 py-3 lg:px-16 xl:px-24">
+    <nav className="sticky top-0 z-50 flex flex-col w-full bg-white border shadow-xl">
+      {/* First Section */}
+      <div className="flex flex-col justify-between w-full gap-4 p-4 lg:flex-row lg:items-center lg:px-20 xl:px-32">
         {/* Logo */}
-        <div className="text-4xl font-bold text-gray-800 md:text-5xl">GIVA</div>
+        <div className="text-5xl font-semibold">GIVA</div>
 
         {/* Location */}
-        <div className="flex items-center gap-2 p-2 border border-pink-300 rounded-xl min-w-fit sm:min-w-0">
+        <div className="flex items-center h-12 gap-2 px-2 py-1 border-2 border-pink-400 rounded-xl min-w-fit">
           <MapPin color="#EB949C" />
-          <div className="flex-col items-start hidden sm:flex">
-            <h1 className="text-sm font-semibold">Where to Deliver?</h1>
-            <div className="flex items-center text-sm text-gray-600">
-              <p>Update Pincode</p>
-              <ChevronDown className="ml-1 size-4" />
+          <div className="flex flex-col sm:items-start">
+            <h1 className="hidden text-sm font-bold sm:block">Where to Deliver?</h1>
+            <div className="flex items-center gap-1 text-sm">
+              <p className="hidden sm:block">Update Delivery Pincode</p>
+              <ChevronDown />
             </div>
           </div>
         </div>
 
-        {/* Search bar */}
+        {/* Search Bar */}
         <div
-          className={`hidden md:flex items-center justify-between flex-1 mx-4 h-12 border-2 rounded-xl transition-all ${
+          className={`hidden md:flex items-center flex-1 h-12 px-4 border-2 rounded-xl ${
             searchfocus ? "border-gray-700" : "border-gray-300 hover:border-gray-400"
           }`}
         >
@@ -272,59 +272,60 @@ const Navbar = () => {
             placeholder="Search Gifts For Her"
             className="w-full h-full px-3 text-base rounded-md outline-none placeholder:text-gray-400"
           />
-          <Search className="mr-3 text-gray-500" />
+          <Search className="text-gray-500" />
         </div>
 
         {/* Icons */}
         <div className="flex items-center justify-end gap-4 mt-3 text-sm lg:mt-0">
           <div className="flex-col items-center hidden sm:flex">
-            <Store className="size-6" />
+            <Store />
             <span>Stores</span>
           </div>
 
           <div className="flex flex-col items-center">
-            <User className="size-6" />
+            <User />
             <span>Account</span>
           </div>
 
           <div className="flex flex-col items-center">
-            <Heart className="size-6" />
+            <Heart />
             <span>Wishlist</span>
           </div>
 
           <div className="flex-col items-center hidden sm:flex">
-            <ShoppingCart className="size-6" />
+            <ShoppingCart />
             <span>Cart</span>
           </div>
         </div>
       </div>
 
       {/* Second Section */}
-      <div className="flex-wrap items-center justify-center hidden gap-6 px-6 py-3 text-base font-medium text-gray-700 bg-white lg:flex xl:px-20">
+      <div className="flex-wrap justify-center hidden gap-6 px-6 py-3 text-base font-medium text-gray-700 bg-white lg:flex xl:px-32">
         {[
-          "Shop by Category",
-          "Gold With Lab Diamonds",
-          "GIVA Gift Card",
-          "Gift Store",
-          "Men’s Jewellery",
-          "Latest Collections",
-          "More at GIVA",
+          { name: "Shop by Category", dropdown: ["All", "Rings", "Necklaces", "Bracelets", "Earrings", "Anklets", "Other Categories"] },
+          { name: "Gold With Lab Diamonds" },
+          { name: "GIVA GIFT Card" },
+          { name: "Gift Store", dropdown: ["Giva Gift Store", "Shop By Occasion", "Shop By Theme", "Shop By Recipient", "Shop By Price"] },
+          { name: "Men’s Jewellery", dropdown: ["All", "Rings", "Pendants", "Bracelets", "Earrings", "Chains", "Sets"] },
+          { name: "Latest Collections", dropdown: ["GemStone Collections", "Piercing Collections", "Diva Collections", "Valentine's Collections", "Sky High", "Wings of Wonder", "Cherry Pop Collections", "Love in Paris", "Convertible Collections", "Just Arrived"] },
+          { name: "More at GIVA", dropdown: ["Media Mentions", "Corporate Partnerships", "Jwellery Care", "GIVA Care", "GIVA Blogs", "Supports & FAQS"] },
         ].map((item, i) => (
           <div key={i} className="relative group">
             <div className="flex items-center gap-1 p-1 cursor-pointer hover:text-pink-500">
-              <span>{item}</span>
-              {["Shop by Category", "Gift Store", "Men’s Jewellery", "Latest Collections", "More at GIVA"].includes(item) && (
-                <ChevronDown className="size-4" />
-              )}
+              <span>{item.name}</span>
+              {item.dropdown && <ChevronDown />}
             </div>
-            {/* Dropdown placeholder */}
-            <div className="absolute hidden w-56 py-2 mt-1 bg-white border border-gray-200 rounded-md shadow-sm group-hover:block">
-              <ul className="text-sm text-gray-600">
-                <li className="flex justify-between px-4 py-2 cursor-pointer hover:bg-pink-50">
-                  Example Option <ChevronRight className="size-4" />
-                </li>
-              </ul>
-            </div>
+            {item.dropdown && (
+              <div className="absolute z-50 hidden w-56 py-2 mt-1 bg-white border border-gray-200 rounded-md shadow-sm group-hover:block">
+                <ul className="text-sm text-gray-600">
+                  {item.dropdown.map((subItem, j) => (
+                    <li key={j} className="flex justify-between px-4 py-2 cursor-pointer hover:bg-pink-50">
+                      {subItem} {subItem.includes("Shop") || subItem.includes("Collections") ? <ChevronRight className="size-4" /> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         ))}
       </div>
